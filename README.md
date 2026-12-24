@@ -4,17 +4,23 @@ Server-side TypeScript and JavaScript client for the [Cloudy.Email API](https://
 
 ## Install
 
-Install from GitHub using `npm install github:marufyusupov/cloudy-email-node`. Pin a reviewed commit for reproducible builds. Once available on npm, use `npm install @cloudy-email/sdk`.
+Install the [official npm package](https://www.npmjs.com/package/@cloudy-email/sdk) on Node.js 22 or later.
+
+```sh
+npm install @cloudy-email/sdk
+```
+
+To pin version 0.1.0, use `npm install @cloudy-email/sdk@0.1.0`.
 
 ## Start with a simulation
 
-Select a website in Cloudy.Email and open Developers. Store a **simulation** key and the matching website UUID in server environment variables. Never put the key in a browser bundle, public repository or chat. This guide uses CLOUDY_WEBSITE_ID for the website UUID referred to as CLOUDY_WEBSITE in the cURL docs.
+Select a website in Cloudy.Email and open Developers. Store a **simulation** key and the matching website UUID in server environment variables. Never put the key in a browser bundle, public repository or chat. This guide uses CLOUDY_WEBSITE for the website UUID.
 
 ```ts
 import { Cloudy } from '@cloudy-email/sdk'
 
 const apiKey = process.env.CLOUDY_API_KEY
-const websiteId = process.env.CLOUDY_WEBSITE_ID
+const websiteId = process.env.CLOUDY_WEBSITE
 const from = process.env.CLOUDY_FROM
 if (!apiKey?.startsWith('ce_test_') || !websiteId || !from) {
   throw Error('Set a simulation key, website ID and verified sender')
