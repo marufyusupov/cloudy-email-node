@@ -1,0 +1,55 @@
+{
+  "name": "@cloudy-email/sdk",
+  "version": "0.1.0",
+  "description": "Official Cloudy.Email SDK for server-side Node.js and TypeScript",
+  "license": "MIT",
+  "homepage": "https://app.cloudy.email/docs/",
+  "author": "Cloudy.Email",
+  "keywords": [
+    "cloudy-email",
+    "transactional-email",
+    "contacts",
+    "typescript"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "type": "commonjs",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist/index.js",
+    "dist/index.d.ts",
+    "dist/index.mjs",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/wrapper.cjs",
+    "test": "npm run build && node --test test/*.test.cjs && tsc -p test/tsconfig.json",
+    "prepack": "npm run build",
+    "prepublishOnly": "npm test && node scripts/release-check.cjs",
+    "verify:pack": "npm run build && node scripts/verify-pack.cjs"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/marufyusupov/cloudy-email-node.git"
+  },
+  "bugs": {
+    "url": "https://github.com/marufyusupov/cloudy-email-node/issues"
+  }
+}

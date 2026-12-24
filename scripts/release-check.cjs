@@ -1,0 +1,6 @@
+const assert = require('node:assert/strict')
+const pkg = require('../package.json')
+assert.equal(pkg.repository.url, 'git+https://github.com/marufyusupov/cloudy-email-node.git')
+assert.equal(pkg.license, 'MIT')
+assert.equal(pkg.name, '@cloudy-email/sdk')
+assert.match(require('node:fs').readFileSync('LICENSE','utf8'), /^MIT License/)
