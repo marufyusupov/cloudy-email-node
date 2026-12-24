@@ -1,6 +1,6 @@
 import { Cloudy } from '@cloudy-email/sdk'
 
-const {CLOUDY_API_KEY:apiKey, CLOUDY_WEBSITE_ID:websiteId, CLOUDY_FROM:from} = process.env
+const {CLOUDY_API_KEY:apiKey, CLOUDY_WEBSITE:websiteId = process.env.CLOUDY_WEBSITE_ID, CLOUDY_FROM:from} = process.env
 if (!apiKey?.startsWith('ce_test_')) throw Error('A simulation key is required')
 const cloudy = new Cloudy({ apiKey, websiteId })
 await cloudy.keys.check()
